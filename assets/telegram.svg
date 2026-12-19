@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#231a3e" stroke="#dcff83" stroke-opacity=".68" stroke-width="1.5"/><path fill="#dcff83" d="M6 14.9 25 6.8Q27 6 26.5 8.5L23.4 24Q23 26 21.3 24.8L15 20.2Q14 19.5 15.1 18.5L22 11.9Q22.6 11.2 21.6 11.7L12 17.8Q11.3 18.3 10.2 18L6 16.6Q4.2 15.9 6 14.9Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-5 -5 42 42">
+  <defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.9"/></filter></defs>
+  <style>
+    @keyframes glow { 0%,100% { opacity:.25 } 50% { opacity:.64 } }
+    @keyframes lift { 0%,100% { transform:translate(0,0) } 50% { transform:translate(1.1px,-1.1px) } }
+    .halo { opacity:.4 }
+    @media (prefers-reduced-motion: no-preference) {
+      .halo { animation:glow 4.8s ease-in-out 0s infinite }
+      .symbol { animation:lift 4.8s ease-in-out 0s infinite }
+    }
+  </style>
+  <rect class="halo" x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#dcff83" stroke="#dcff83" stroke-width="1.6" filter="url(#soft)"/>
+  <rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#231a3e" stroke="#dcff83" stroke-opacity=".8" stroke-width="1.2"/>
+  <g class="symbol">
+    <g class="halo" filter="url(#soft)"><path fill="#dcff83" d="M6 14.9 25 6.8Q27 6 26.5 8.5L23.4 24Q23 26 21.3 24.8L15 20.2Q14 19.5 15.1 18.5L22 11.9Q22.6 11.2 21.6 11.7L12 17.8Q11.3 18.3 10.2 18L6 16.6Q4.2 15.9 6 14.9Z"/></g>
+    <path fill="#dcff83" d="M6 14.9 25 6.8Q27 6 26.5 8.5L23.4 24Q23 26 21.3 24.8L15 20.2Q14 19.5 15.1 18.5L22 11.9Q22.6 11.2 21.6 11.7L12 17.8Q11.3 18.3 10.2 18L6 16.6Q4.2 15.9 6 14.9Z"/>
+  </g>
+</svg>

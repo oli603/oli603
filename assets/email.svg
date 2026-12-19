@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#231a3e" stroke="#c5a9ff" stroke-opacity=".68" stroke-width="1.5"/><g fill="none" stroke="#c5a9ff" stroke-width="2.2" stroke-linejoin="round"><rect x="5.5" y="8.5" width="21" height="15" rx="3"/><path d="M6.5 10L16 17.5 25.5 10"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="-5 -5 42 42">
+  <defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.9"/></filter></defs>
+  <style>
+    @keyframes glow { 0%,100% { opacity:.25 } 50% { opacity:.64 } }
+    @keyframes lift { 0%,100% { transform:translate(0,0) } 50% { transform:translate(0px,-1.3px) } }
+    .halo { opacity:.4 }
+    @media (prefers-reduced-motion: no-preference) {
+      .halo { animation:glow 4.8s ease-in-out -1.2s infinite }
+      .symbol { animation:lift 4.8s ease-in-out -1.2s infinite }
+    }
+  </style>
+  <rect class="halo" x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#c5a9ff" stroke="#c5a9ff" stroke-width="1.6" filter="url(#soft)"/>
+  <rect x=".75" y=".75" width="30.5" height="30.5" rx="9" fill="#231a3e" stroke="#c5a9ff" stroke-opacity=".8" stroke-width="1.2"/>
+  <g class="symbol">
+    <g class="halo" filter="url(#soft)"><g fill="none" stroke="#c5a9ff" stroke-width="2.2" stroke-linejoin="round"><rect x="5.5" y="8.5" width="21" height="15" rx="3"/><path d="M6.5 10L16 17.5 25.5 10"/></g></g>
+    <g fill="none" stroke="#c5a9ff" stroke-width="2.2" stroke-linejoin="round"><rect x="5.5" y="8.5" width="21" height="15" rx="3"/><path d="M6.5 10L16 17.5 25.5 10"/></g>
+  </g>
+</svg>

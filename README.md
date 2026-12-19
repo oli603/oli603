@@ -1,10 +1,10 @@
 <img src="assets/header.svg" width="100%" alt="Olana Mengistu — Full-stack and mobile developer in Ethiopia" />
 
-<p align="center"><strong>I build software for the study desk and the gaming café.</strong><br/>I’m Olana, a computer science and engineering student at ASTU in Ethiopia.</p>
+<p align="center"><strong>I build mobile apps and web platforms, with a focus on AI and offline access.</strong><br/>I’m Olana, a computer science and engineering student at ASTU in Ethiopia.</p>
 
 <p align="center"><a href="#selected-work">Selected work</a>　 /　 <a href="#weekly-signal">Weekly signal</a>　 /　 <a href="#toolkit">Toolkit</a>　 /　 <a href="https://github.com/oli603?tab=repositories">Public repos ↗</a></p>
 
-<p align="center"><a href="https://t.me/hypatoss"><img src="assets/telegram.svg" width="40" height="40" alt="Telegram" /></a> &nbsp; <a href="mailto:olanamengistu2@gmail.com"><img src="assets/email.svg" width="40" height="40" alt="Email" /></a></p>
+<p align="center"><a href="https://t.me/hypatoss"><img src="assets/telegram.svg" width="48" height="48" alt="Telegram" /></a> &nbsp; <a href="mailto:olanamengistu2@gmail.com"><img src="assets/email.svg" width="48" height="48" alt="Email" /></a></p>
 
 <h2 id="selected-work">Selected work</h2>
 
