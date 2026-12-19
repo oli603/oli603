@@ -4,6 +4,8 @@
 
 <p align="center"><a href="#selected-work">Selected work</a>　 /　 <a href="#weekly-signal">Weekly signal</a>　 /　 <a href="#toolkit">Toolkit</a>　 /　 <a href="https://github.com/oli603?tab=repositories">Public repos ↗</a></p>
 
+<p align="center"><a href="https://t.me/hypatoss"><strong>Telegram · @hypatoss</strong></a>　 /　 <a href="mailto:olanamengistu2@gmail.com"><strong>olanamengistu2@gmail.com</strong></a></p>
+
 <h2 id="selected-work">Selected work</h2>
 
 <img src="assets/work.svg" width="100%" alt="EduRise pairs Grade 12 exam practice with AI explanations and progress tracking. Chewata POS times PlayStation sessions, calculates fees and reconciles cash offline." />
