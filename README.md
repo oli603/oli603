@@ -16,9 +16,28 @@
 
 <h2 id="toolkit">Toolkit</h2>
 
-<p><strong>Mobile</strong>　 <code>Dart</code> <code>Flutter</code> <code>Firebase</code> <code>Firestore</code></p>
-<p><strong>Web &amp; backend</strong>　 <code>TypeScript</code> <code>JavaScript</code> <code>Python</code> <code>Java</code></p>
-<p><strong>Development</strong>　 <code>Git</code> <code>GitHub</code> <code>Docker</code></p>
+<p><strong>Mobile</strong></p>
+<p>
+  <img src="assets/toolkit/dart.svg" width="158" alt="Dart" />
+  <img src="assets/toolkit/flutter.svg" width="158" alt="Flutter" />
+  <img src="assets/toolkit/firebase.svg" width="158" alt="Firebase" />
+  <img src="assets/toolkit/firestore.svg" width="158" alt="Firestore" />
+</p>
+
+<p><strong>Web &amp; backend</strong></p>
+<p>
+  <img src="assets/toolkit/typescript.svg" width="158" alt="TypeScript" />
+  <img src="assets/toolkit/javascript.svg" width="158" alt="JavaScript" />
+  <img src="assets/toolkit/python.svg" width="158" alt="Python" />
+  <img src="assets/toolkit/java.svg" width="158" alt="Java" />
+</p>
+
+<p><strong>Development</strong></p>
+<p>
+  <img src="assets/toolkit/git.svg" width="158" alt="Git" />
+  <img src="assets/toolkit/github.svg" width="158" alt="GitHub" />
+  <img src="assets/toolkit/docker.svg" width="158" alt="Docker" />
+</p>
 
 <hr/>
 <p align="center"><sub>✳　 OLANA MENGISTU　 /　 <a href="https://github.com/oli603">@oli603</a>　 /　 ETHIOPIA</sub></p>

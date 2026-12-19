@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="58" viewBox="0 0 180 58">
+ <defs><filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+ <style>
+ @keyframes float {50% {transform:translateY(-2.4px)}}
+ @keyframes pulse {0%,100% {opacity:.18} 50% {opacity:.53}}
+ @media (prefers-reduced-motion:no-preference) {
+ .icon {animation:float 5s ease-in-out -3.99s infinite}
+ .glow {animation:pulse 5s ease-in-out -3.99s infinite}
+ }
+ </style>
+ <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#c5a9ff" stroke-opacity=".32"/>
+ <g transform="translate(13 14)" color="#c5a9ff" fill="#c5a9ff">
+ <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M19 1C19 6 7 7 14 14M23 6Q13 10 18 15M6 17Q15 20 23 17L20 25Q15 27 9 25ZM23 18C31 14 30 22 22 23M3 26Q0 31 16 30Q27 30 29 27"/></g></g></g>
+ <text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">Java</text>
+ </svg>

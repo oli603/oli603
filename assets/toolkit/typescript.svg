@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="58" viewBox="0 0 180 58">
+ <defs><filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+ <style>
+ @keyframes float {50% {transform:translateY(-2.4px)}}
+ @keyframes pulse {0%,100% {opacity:.18} 50% {opacity:.53}}
+ @media (prefers-reduced-motion:no-preference) {
+ .icon {animation:float 5s ease-in-out -2.28s infinite}
+ .glow {animation:pulse 5s ease-in-out -2.28s infinite}
+ }
+ </style>
+ <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#c5a9ff" stroke-opacity=".32"/>
+ <g transform="translate(13 14)" color="#c5a9ff" fill="#c5a9ff">
+ <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><rect width="30" height="30" x="1" y="1" rx="4"/><text x="28" y="26" text-anchor="end" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#231a3e">TS</text></g></g>
+ <text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">TypeScript</text>
+ </svg>
