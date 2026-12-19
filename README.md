@@ -67,8 +67,16 @@
 <!-- toolkit:auto -->
 <p><strong>More tools from my projects</strong></p>
 <p>
+  <img src="assets/toolkit/auto-drizzle.svg" width="158" alt="Drizzle" />
+  <img src="assets/toolkit/auto-expo.svg" width="158" alt="Expo" />
+  <img src="assets/toolkit/auto-fastapi.svg" width="158" alt="FastAPI" />
+  <img src="assets/toolkit/auto-gsap.svg" width="158" alt="GSAP" />
   <img src="assets/toolkit/auto-maven.svg" width="158" alt="Maven" />
   <img src="assets/toolkit/auto-mysql.svg" width="158" alt="MySQL" />
+  <img src="assets/toolkit/auto-pytest.svg" width="158" alt="pytest" />
+  <img src="assets/toolkit/auto-react-native.svg" width="158" alt="React Native" />
+  <img src="assets/toolkit/auto-redis.svg" width="158" alt="Redis" />
+  <img src="assets/toolkit/auto-riverpod.svg" width="158" alt="Riverpod" />
 </p>
 <!-- /toolkit:auto -->
 
