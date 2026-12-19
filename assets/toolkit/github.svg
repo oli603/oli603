@@ -4,8 +4,8 @@
  @keyframes float {50% {transform:translateY(-2.4px)}}
  @keyframes pulse {0%,100% {opacity:.18} 50% {opacity:.53}}
  @media (prefers-reduced-motion:no-preference) {
- .icon {animation:float 5s ease-in-out -5.13s infinite}
- .glow {animation:pulse 5s ease-in-out -5.13s infinite}
+ .icon {animation:float 5s ease-in-out -11.97s infinite}
+ .glow {animation:pulse 5s ease-in-out -11.97s infinite}
  }
  </style>
  <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#83e6ff" stroke-opacity=".32"/>

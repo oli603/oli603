@@ -24,7 +24,7 @@
   <img src="assets/toolkit/firestore.svg" width="158" alt="Firestore" />
 </p>
 
-<p><strong>Web &amp; backend</strong></p>
+<p><strong>Languages</strong></p>
 <p>
   <img src="assets/toolkit/typescript.svg" width="158" alt="TypeScript" />
   <img src="assets/toolkit/javascript.svg" width="158" alt="JavaScript" />
@@ -32,10 +32,35 @@
   <img src="assets/toolkit/java.svg" width="158" alt="Java" />
 </p>
 
+<p><strong>Frontend</strong></p>
+<p>
+  <img src="assets/toolkit/react.svg" width="158" alt="React" />
+  <img src="assets/toolkit/nextjs.svg" width="158" alt="Next.js" />
+  <img src="assets/toolkit/tailwind-css.svg" width="158" alt="Tailwind CSS" />
+  <img src="assets/toolkit/vite.svg" width="158" alt="Vite" />
+</p>
+
+<p><strong>Backend</strong></p>
+<p>
+  <img src="assets/toolkit/nodejs.svg" width="158" alt="Node.js" />
+  <img src="assets/toolkit/express.svg" width="158" alt="Express" />
+  <img src="assets/toolkit/nestjs.svg" width="158" alt="NestJS" />
+  <img src="assets/toolkit/socketio.svg" width="158" alt="Socket.IO" />
+</p>
+
+<p><strong>Data &amp; testing</strong></p>
+<p>
+  <img src="assets/toolkit/prisma.svg" width="158" alt="Prisma" />
+  <img src="assets/toolkit/postgresql.svg" width="158" alt="PostgreSQL" />
+  <img src="assets/toolkit/vitest.svg" width="158" alt="Vitest" />
+  <img src="assets/toolkit/playwright.svg" width="158" alt="Playwright" />
+</p>
+
 <p><strong>Development</strong></p>
 <p>
   <img src="assets/toolkit/git.svg" width="158" alt="Git" />
   <img src="assets/toolkit/github.svg" width="158" alt="GitHub" />
+  <img src="assets/toolkit/actions.svg" width="158" alt="Actions" />
   <img src="assets/toolkit/docker.svg" width="158" alt="Docker" />
 </p>
 
