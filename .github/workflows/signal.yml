@@ -1,0 +1,33 @@
+name: Refresh contribution chart
+on:
+  schedule:
+    - cron: '47 20 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'signal.py'
+      - '.github/workflows/signal.yml'
+permissions:
+  contents: write
+concurrency:
+  group: profile-chart
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the GitHub contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 signal.py
+      - name: Save only the updated chart
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/signal.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh weekly contributions"
+            git push
+          fi
