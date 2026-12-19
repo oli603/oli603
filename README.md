@@ -65,6 +65,11 @@
 </p>
 
 <!-- toolkit:auto -->
+<p><strong>More tools from my projects</strong></p>
+<p>
+  <img src="assets/toolkit/auto-maven.svg" width="158" alt="Maven" />
+  <img src="assets/toolkit/auto-mysql.svg" width="158" alt="MySQL" />
+</p>
 <!-- /toolkit:auto -->
 
 <hr/>
