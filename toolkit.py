@@ -44,11 +44,126 @@ SKIP = {"node_modules","dist","vendor","target","build",".next","generated","Pod
 def api(path):
     return json.loads(subprocess.check_output(["gh","api",path],timeout=45,stderr=subprocess.PIPE))
 
+# Public catalogs are fetched wholesale. Only public catalog titles can become
+# new badges. A missing catalog must not remove previously published badges.
+def public_data(path):
+    try:
+        with urlopen("https://raw.githubusercontent.com/"+path, timeout=25) as response:
+            return response.read(8_000_000).decode("utf-8")
+    except (OSError, UnicodeError, HTTPException):
+        print("Catalog unavailable:",path.split("/")[0])
+        return ""
+
+
+def normalized(name):
+    return re.sub("[^a-z0-9]", "",name.lower().replace("+","plus").replace("#","sharp"))
+
+
+def valid_title(title):
+    return bool(re.fullmatch(r"[A-Za-z0-9.][A-Za-z0-9. +#_-]{0,27}",title) and normalized(title))
+
+
+@lru_cache(maxsize=1)
+def discovery_index():
+    def entries(path):
+        try:
+            values=json.loads(public_data(path))
+            return [x for x in values if isinstance(x,dict)]
+        except (ValueError,TypeError):
+            return []
+    tech=entries("devicons/devicon/master/devicon.json")
+    labels=entries("simple-icons/simple-icons/develop/data/simple-icons.json")
+    titles={}
+    for row in labels:
+        label=row.get("title","")
+        if valid_title(label):
+            titles.setdefault(normalized(label),set()).add(label)
+    languages=public_data("github-linguist/linguist/main/lib/linguist/languages.yml")
+    programming={x for x in re.findall(r"(?m)^([^ #\n][^:\n]*):\n  type: programming\s*$",languages)
+                 if valid_title(x)}
+    index={}
+    for entry in tech:
+        slug=entry.get("name","")
+        if not valid_title(slug):
+            continue
+        label=next(iter(titles[normalized(slug)])) if len(titles.get(normalized(slug),()))==1 else slug.capitalize()
+        tags={x.lower().replace("-"," ") for x in entry.get("tags",[]) if isinstance(x,str)}
+        for alias in [slug,*entry.get("altnames",[])]:
+            if isinstance(alias,str) and valid_title(alias):
+                index.setdefault(normalized(alias),{})[label]=tags
+    print("Discovery catalog:",len(index),"technology keys,",len(programming),"languages")
+    return index,programming
+
+
+def infer_group(tags, manifest):
+    rules=[
+        ("AI &amp; data science","machine learning|deep learning|data science|data analysis|ai|artificial intelligence|computer vision|visualization|plotting|nlp|neural network|math"),
+        ("Data &amp; testing","database|storage|sql|nosql|orm|testing|test|unit testing|e2e|data|cache|database management"),
+        ("Mobile","mobile|android|ios|react native|flutter|mobile development"),
+        ("Frontend","frontend|front end|ui|css|html|design|web components|react|vuejs library|static site generator|browser|animation|web design"),
+        ("Development","linter|build|compiler|documentation|package|package manager|ide|devops|deployment|ci|cd|code quality|editor|transpiler|bundler|version control|formatter|automation|container"),
+        ("Backend","backend|back end|server|api|http|websockets|networking|server side|microservices|web server|runtime|cloud|nodejs"),
+    ]
+    for category,keywords in rules:
+        if tags.intersection(keywords.split("|")):
+            return category
+    if "framework" in tags and tags & {"java","php","ruby","go","rust","python"}:
+        return "Backend"
+    if "framework" in tags and manifest=="pubspec.yaml":
+        return "Mobile"
+    return None
+
+
+def discover(key, manifest):
+    if not isinstance(key,str) or not key:
+        return None
+    if key.lower() in PACKAGES:
+        return PACKAGES[key.lower()]
+    index,programming=discovery_index()
+    if manifest=="language":
+        if key not in programming:
+            return None
+        label,group=key,"Languages"
+    else:
+        # No fuzzy matching, substrings or guesses based on a private scope.
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{2,60}",key):
+            return None
+        candidates=index.get(normalized(key),{})
+        if len(candidates)!=1:
+            return None
+        label,tags=next(iter(candidates.items()))
+        group=infer_group(tags,manifest)
+        if not group:
+            return None
+    canonical=normalized(label)
+    for known in CATEGORIES:
+        if normalized(known)==canonical:
+            return known
+    CATEGORIES[label]=group
+    return label
+
+
 def dependencies(name, text):
     if name in ("package.json","composer.json"):
         obj=json.loads(text)
         keys=[k for group in ("dependencies","devDependencies","require","require-dev")
               for k in obj.get(group,{})]
+    elif name=="pubspec.yaml":
+        keys=[]
+        active=False
+        indent=None
+        for line in text.splitlines():
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            if not line[0].isspace():
+                active=line.split(":")[0] in ("dependencies","dev_dependencies")
+                indent=None
+            elif active:
+                depth=len(line)-len(line.lstrip())
+                if indent is None:
+                    indent=depth
+                if depth==indent:
+                    keys.append(line.strip().split(":")[0])
     elif name=="pom.xml":
         keys=re.findall(r"<artifactId>\s*([^<\s]+)",text)
     elif name in ("pyproject.toml","Cargo.toml"):
@@ -58,7 +173,7 @@ def dependencies(name, text):
         keys+=[re.split(r"[\s<>=!~\[]",d)[0] for d in obj.get("project",{}).get("dependencies",[])]
     else:
         keys=re.findall(r"(?m)^\s*([\w.-]+)(?=\s*(?:[:<>=!~\[]|$))",text)
-    return {PACKAGES[k.lower()] for k in keys if k.lower() in PACKAGES}
+    return {hit for k in keys if (hit:=discover(k,name))}
 
 def scan(repo):
     base="repos/"+repo["full_name"]
@@ -66,7 +181,9 @@ def scan(repo):
     if not api(base+"/commits?author="+OWNER+"&per_page=1&sha="+branch):
         return set()
     tree=api(base+"/git/trees/"+branch+"?recursive=1")
-    found={repo["language"]} & LANG
+    primary=repo["language"]
+    language=primary if primary in LANG else discover(primary,"language")
+    found={language} if language else set()
     for item in tree["tree"]:
         p=PurePosixPath(item["path"])
         if item["type"]!="blob" or SKIP.intersection(p.parts):
@@ -225,13 +342,21 @@ def update(found):
     for group, block in re.findall(r"<p><strong>(.*?)</strong></p>\s*<p>(.*?)</p>", old, re.S):
         for src, name in re.findall(r'<img src="assets/toolkit/([\w.-]+)" width="158" alt="([^"]+)"', block):
             if src.startswith("auto-"):
+                if group not in rows or not valid_title(name):
+                    raise ValueError("Unrecognized saved toolkit row")
+                CATEGORIES.setdefault(name,group)
                 extra.add(name)
             else:
                 rows[group].append((src, name))
                 existing.add(name)
     if not existing or not extra <= CATEGORIES.keys():
         raise ValueError("Check toolkit categories before regenerating")
-    additions = (found & CATEGORIES.keys()) - existing - extra
+    used = {normalized(n) for n in existing | extra}
+    additions = set()
+    for candidate in sorted(found & CATEGORIES.keys()):
+        if normalized(candidate) not in used:
+            used.add(normalized(candidate))
+            additions.add(candidate)
     for name in sorted(extra | additions, key=str.lower):
         slug = name.lower().replace("+","plus").replace("#","sharp")
         file = Path("assets/toolkit/auto-"+re.sub("[^a-z0-9]+","-",slug)+".svg")

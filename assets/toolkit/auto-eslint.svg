@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="58" viewBox="0 0 180 58">
+ <defs><filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+ <style>
+ @keyframes float {50% {transform:translateY(-2.4px)}}
+ @keyframes pulse {0%,100% {opacity:.18} 50% {opacity:.53}}
+ @media (prefers-reduced-motion:no-preference) {
+ .icon {animation:float 5s ease-in-out -4.2s infinite}
+ .glow {animation:pulse 5s ease-in-out -4.2s infinite}
+ }
+ </style>
+ <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#83e6ff" stroke-opacity=".32"/>
+ <g transform="translate(13 14)" color="#83e6ff" fill="#83e6ff">
+ <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><!-- online-logo: simple-icons/eslint --><svg width="32" height="32" viewBox="0 0 24 24"><g><path fill="currentColor" d="M7.257 9.132L11.816 6.5a.37.37 0 0 1 .368 0l4.559 2.632a.37.37 0 0 1 .184.32v5.263a.37.37 0 0 1-.184.319l-4.559 2.632a.37.37 0 0 1-.368 0l-4.559-2.632a.37.37 0 0 1-.184-.32V9.452a.37.37 0 0 1 .184-.32m16.595 2.398l-5.446-9.475c-.198-.343-.564-.596-.96-.596H6.555c-.396 0-.762.253-.96.596L.149 11.509a1.13 1.13 0 0 0 0 1.117l5.447 9.398c.197.342.563.517.959.517h10.893c.395 0 .76-.17.959-.512l5.446-9.413a1.07 1.07 0 0 0 0-1.086m-4.51 4.556a.4.4 0 0 1-.204.338L12.2 20.426a.4.4 0 0 1-.392 0l-6.943-4.002a.4.4 0 0 1-.205-.338V8.08c0-.14.083-.269.204-.338L11.8 3.74c.12-.07.272-.07.392 0l6.943 4.003a.4.4 0 0 1 .206.338z" /></g></svg></g></g>
+ <text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">ESLint</text>
+</svg>

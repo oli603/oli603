@@ -72,6 +72,7 @@
   <img src="assets/toolkit/github.svg" width="158" alt="GitHub" />
   <img src="assets/toolkit/actions.svg" width="158" alt="Actions" />
   <img src="assets/toolkit/docker.svg" width="158" alt="Docker" />
+  <img src="assets/toolkit/auto-eslint.svg" width="158" alt="ESLint" />
   <img src="assets/toolkit/auto-maven.svg" width="158" alt="Maven" />
 </p>
 <!-- /toolkit:auto -->
