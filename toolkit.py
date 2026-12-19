@@ -1,4 +1,8 @@
 """Add recognized technologies from GitHub. Never execute project files."""
+from functools import lru_cache
+from http.client import HTTPException
+from urllib.request import urlopen
+import xml.etree.ElementTree as ET
 import base64
 import json
 import re
@@ -114,10 +118,81 @@ CATEGORIES = {n:g for g,items in GROUPS.items() for n in items}
 assert (LANG | set(PACKAGES.values()) | set(FILES.values())) <= CATEGORIES.keys()
 
 
+# Download entire public catalogs so no project or dependency names leave GitHub.
+SOURCES = ("simple-icons", "devicon-plain", "devicon", "material-icon-theme")
+ALIASES = {"React Native":"react", "C++":"cplusplus", "C#":"csharp",
+           "Vue":"vuedotjs", "Three.js":"threedotjs", "Maven":"apachemaven",
+           "GDScript":"godotengine", "Jupyter Notebook":"jupyter",
+           "Shell":"gnubash", "Rails":"rubyonrails", "HTML":"html5"}
+
+@lru_cache(maxsize=None)
+def catalog(source):
+    url = f"https://raw.githubusercontent.com/iconify/icon-sets/master/json/{source}.json"
+    try:
+        with urlopen(url, timeout=20) as response:
+            data = json.loads(response.read(24_000_000))
+        if data["prefix"] == source and isinstance(data["icons"], dict):
+            return data
+    except (OSError, ValueError, KeyError, TypeError, HTTPException):
+        print("Unable to read", source, "this run")
+    return {"icons": {}}
+
+
+def vector(data, icon):
+    # Rebuild only plain geometry. Never embed arbitrary remote SVG markup.
+    width = icon.get("width", data.get("width", 16))
+    height = icon.get("height", data.get("height", 16))
+    if any(type(n) is not int or not 1 <= n <= 4096 for n in (width, height)):
+        return None
+    body = icon["body"]
+    if len(body) > 120000 or "<!" in body or "<?" in body:
+        return None
+    root = ET.fromstring("<g>"+body+"</g>")
+    if not len(root):
+        return None
+    for element in root.iter():
+        if element.tag not in {"g","path","rect","circle","ellipse","polygon","polyline","line"}:
+            return None
+        if (element.text or "").strip() or (element.tail or "").strip():
+            return None
+        for key, value in element.attrib.items():
+            if key in {"fill","stroke"}:
+                if not re.fullmatch(r"currentColor|none|#[0-9a-fA-F]{3,8}",value):
+                    return None
+            elif key in {"fill-rule","clip-rule","stroke-linecap","stroke-linejoin"}:
+                if value not in {"nonzero","evenodd","round","square","bevel","butt","miter"}:
+                    return None
+            elif key in {"d","points","x","y","width","height","r","rx","ry","cx","cy",
+                         "x1","x2","y1","y2","opacity","stroke-width","fill-opacity","stroke-opacity"}:
+                if not re.fullmatch(r"[MmZzLlHhVvCcSsQqTtAaEe0-9., +\t\r\n-]+",value):
+                    return None
+            else:
+                return None
+    return f'<svg width="32" height="32" viewBox="0 0 {width} {height}">'+ET.tostring(root,encoding="unicode")+"</svg>"
+
+
+def online_logo(name):
+    slug = re.sub("[^a-z0-9]+","-",name.lower()).strip("-")
+    keys = [ALIASES[name]] if name in ALIASES else [slug, slug.replace("-","")]
+    for source in SOURCES:
+        data = catalog(source)
+        for key in keys:
+            icon = data["icons"].get(key)
+            if not icon:
+                continue
+            try:
+                logo = vector(data, icon)
+            except (ET.ParseError, KeyError, ValueError, TypeError):
+                continue
+            if logo:
+                return f"<!-- online-logo: {source}/{key} -->"+logo
+    return None
+
+
 def badge(name):
     color = COLORS[list(GROUPS).index(CATEGORIES[name])]
     # A neutral code symbol is reserved for packages without a bundled logo.
-    mark = ICONS.get(name, '<path d="M10 7L2 16l8 9M22 7l8 9-8 9M19 3l-6 26" stroke="currentColor" fill="none" stroke-width="3"/>')
+    mark = ICONS.get(name) or online_logo(name) or ('<path d="M10 7L2 16l8 9M22 7l8 9-8 9M19 3l-6 26" stroke="currentColor" fill="none" stroke-width="3"/>')
     delay = sum(map(ord,name)) % 47 / 10
     size = min(18, 188 // len(name))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="180" height="58" viewBox="0 0 180 58">
@@ -160,7 +235,9 @@ def update(found):
     for name in sorted(extra | additions, key=str.lower):
         slug = name.lower().replace("+","plus").replace("#","sharp")
         file = Path("assets/toolkit/auto-"+re.sub("[^a-z0-9]+","-",slug)+".svg")
-        file.write_text(badge(name), encoding="utf8")
+        cached = file.is_file() and "<!-- online-logo: " in file.read_text(encoding="utf8")
+        if name in ICONS or not cached:
+            file.write_text(badge(name), encoding="utf8")
         rows[CATEGORIES[name]].append((file.name,name))
     sections = []
     for group, items in rows.items():
