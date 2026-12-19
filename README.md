@@ -4,7 +4,7 @@
 
 <p align="center"><a href="#selected-work">Selected work</a>　 /　 <a href="#weekly-signal">Weekly signal</a>　 /　 <a href="#toolkit">Toolkit</a>　 /　 <a href="https://github.com/oli603?tab=repositories">Public repos ↗</a></p>
 
-<p align="center"><a href="https://t.me/hypatoss"><img src="assets/telegram.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; <strong>Telegram · @hypatoss</strong></a>　 /　 <a href="mailto:olanamengistu2@gmail.com"><img src="assets/email.svg" width="24" height="24" align="absmiddle" alt="" />&nbsp; <strong>olanamengistu2@gmail.com</strong></a></p>
+<p align="center"><a href="https://t.me/hypatoss"><img src="assets/telegram.svg" width="40" height="40" alt="Telegram" /></a> &nbsp; <a href="mailto:olanamengistu2@gmail.com"><img src="assets/email.svg" width="40" height="40" alt="Email" /></a></p>
 
 <h2 id="selected-work">Selected work</h2>
 
