@@ -16,12 +16,16 @@
 
 <h2 id="toolkit">Toolkit</h2>
 
+<!-- toolkit:auto -->
 <p><strong>Mobile</strong></p>
 <p>
   <img src="assets/toolkit/dart.svg" width="158" alt="Dart" />
   <img src="assets/toolkit/flutter.svg" width="158" alt="Flutter" />
   <img src="assets/toolkit/firebase.svg" width="158" alt="Firebase" />
   <img src="assets/toolkit/firestore.svg" width="158" alt="Firestore" />
+  <img src="assets/toolkit/auto-expo.svg" width="158" alt="Expo" />
+  <img src="assets/toolkit/auto-react-native.svg" width="158" alt="React Native" />
+  <img src="assets/toolkit/auto-riverpod.svg" width="158" alt="Riverpod" />
 </p>
 
 <p><strong>Languages</strong></p>
@@ -38,6 +42,7 @@
   <img src="assets/toolkit/nextjs.svg" width="158" alt="Next.js" />
   <img src="assets/toolkit/tailwind-css.svg" width="158" alt="Tailwind CSS" />
   <img src="assets/toolkit/vite.svg" width="158" alt="Vite" />
+  <img src="assets/toolkit/auto-gsap.svg" width="158" alt="GSAP" />
 </p>
 
 <p><strong>Backend</strong></p>
@@ -46,6 +51,7 @@
   <img src="assets/toolkit/express.svg" width="158" alt="Express" />
   <img src="assets/toolkit/nestjs.svg" width="158" alt="NestJS" />
   <img src="assets/toolkit/socketio.svg" width="158" alt="Socket.IO" />
+  <img src="assets/toolkit/auto-fastapi.svg" width="158" alt="FastAPI" />
 </p>
 
 <p><strong>Data &amp; testing</strong></p>
@@ -54,6 +60,10 @@
   <img src="assets/toolkit/postgresql.svg" width="158" alt="PostgreSQL" />
   <img src="assets/toolkit/vitest.svg" width="158" alt="Vitest" />
   <img src="assets/toolkit/playwright.svg" width="158" alt="Playwright" />
+  <img src="assets/toolkit/auto-drizzle.svg" width="158" alt="Drizzle" />
+  <img src="assets/toolkit/auto-mysql.svg" width="158" alt="MySQL" />
+  <img src="assets/toolkit/auto-pytest.svg" width="158" alt="pytest" />
+  <img src="assets/toolkit/auto-redis.svg" width="158" alt="Redis" />
 </p>
 
 <p><strong>Development</strong></p>
@@ -62,21 +72,7 @@
   <img src="assets/toolkit/github.svg" width="158" alt="GitHub" />
   <img src="assets/toolkit/actions.svg" width="158" alt="Actions" />
   <img src="assets/toolkit/docker.svg" width="158" alt="Docker" />
-</p>
-
-<!-- toolkit:auto -->
-<p><strong>More tools from my projects</strong></p>
-<p>
-  <img src="assets/toolkit/auto-drizzle.svg" width="158" alt="Drizzle" />
-  <img src="assets/toolkit/auto-expo.svg" width="158" alt="Expo" />
-  <img src="assets/toolkit/auto-fastapi.svg" width="158" alt="FastAPI" />
-  <img src="assets/toolkit/auto-gsap.svg" width="158" alt="GSAP" />
   <img src="assets/toolkit/auto-maven.svg" width="158" alt="Maven" />
-  <img src="assets/toolkit/auto-mysql.svg" width="158" alt="MySQL" />
-  <img src="assets/toolkit/auto-pytest.svg" width="158" alt="pytest" />
-  <img src="assets/toolkit/auto-react-native.svg" width="158" alt="React Native" />
-  <img src="assets/toolkit/auto-redis.svg" width="158" alt="Redis" />
-  <img src="assets/toolkit/auto-riverpod.svg" width="158" alt="Riverpod" />
 </p>
 <!-- /toolkit:auto -->
 

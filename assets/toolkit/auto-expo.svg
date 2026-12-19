@@ -4,10 +4,12 @@
  @keyframes float {50% {transform:translateY(-2.4px)}}
  @keyframes pulse {0%,100% {opacity:.18} 50% {opacity:.53}}
  @media (prefers-reduced-motion:no-preference) {
- .icon {animation:float 5s ease-in-out -4.56s infinite}
- .glow {animation:pulse 5s ease-in-out -4.56s infinite}
+ .icon {animation:float 5s ease-in-out -3.6s infinite}
+ .glow {animation:pulse 5s ease-in-out -3.6s infinite}
  }
  </style>
- <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#83e6ff" stroke-opacity=".32"/>
- <g transform="translate(13 14)" color="#83e6ff" fill="#83e6ff">
- <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><text x="16" y="22" text-anchor="middle" font-family="monospace" font-size="19" font-weight="bold">EX</text></g></g><text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">Expo</text></svg>
+ <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#dcff83" stroke-opacity=".32"/>
+ <g transform="translate(13 14)" color="#dcff83" fill="#dcff83">
+ <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><svg width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M0 20.084c.043.53.23 1.063.718 1.778c.58.849 1.576 1.315 2.303.567c.49-.505 5.794-9.776 8.35-13.29a.76.76 0 0 1 1.248 0c2.556 3.514 7.86 12.785 8.35 13.29c.727.748 1.723.282 2.303-.567c.57-.835.728-1.42.728-2.046c0-.426-8.26-15.798-9.092-17.078c-.8-1.23-1.044-1.498-2.397-1.542h-1.032c-1.353.044-1.597.311-2.398 1.542C8.267 3.991.33 18.758 0 19.77Z"/></svg></g></g>
+ <text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">Expo</text>
+</svg>

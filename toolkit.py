@@ -96,34 +96,81 @@ def collect(private=False):
             return found
     raise RuntimeError("Repository pagination limit reached")
 
+GROUPS = {
+    "Mobile": {"Expo","React Native","Riverpod","BLoC","Dio","Dart"},
+    "Languages": LANG - {"Dart","Vue","Svelte","HTML","CSS","Jupyter Notebook"},
+    "Frontend": {"Angular","Astro","Electron","GSAP","Redux","Svelte","SvelteKit",
+                 "Three.js","Vue","Zustand","Nuxt","HTML","CSS","React","Next.js","Vite","Tailwind CSS"},
+    "Backend": {"Axum","Django","FastAPI","Fastify","Flask","Gin","GraphQL","Hono","Laravel",
+                "Rails","Spring Boot","NestJS","Socket.IO","Express"},
+    "Data &amp; testing": {"Cypress","Drizzle","Jest","MongoDB","MySQL","Redis","SQLAlchemy",
+                "SQLite","Supabase","pytest","Playwright","Vitest","PostgreSQL","Prisma"},
+    "AI &amp; data science": {"Jupyter Notebook","LangChain","NumPy","PyTorch","TensorFlow","pandas","scikit-learn"},
+    "Development": {"Maven","Gradle","Docker"},
+}
+COLORS = ["#dcff83","#c5a9ff","#83e6ff","#dcff83","#c5a9ff","#dcff83","#83e6ff"]
+ICONS = json.loads(Path("toolkit-icons.json").read_text(encoding="utf8"))
+CATEGORIES = {n:g for g,items in GROUPS.items() for n in items}
+assert (LANG | set(PACKAGES.values()) | set(FILES.values())) <= CATEGORIES.keys()
+
+
 def badge(name):
-    template=Path("assets/toolkit/react.svg").read_text(encoding="utf8")
-    initials={"C++":"C++","C#":"C#","PostgreSQL":"PG","React Native":"RN","Spring Boot":"SB",
-              "FastAPI":"FA","TypeScript":"TS","MySQL":"MY","MongoDB":"MG"}.get(name,name[:2].upper())
-    size=min(18,185//len(name))
-    mark=f'<text x="16" y="22" text-anchor="middle" font-family="monospace" font-size="{15 if len(initials)>2 else 19}" font-weight="bold">{escape(initials)}</text>'
-    return template.split('opacity=".26"/>')[0]+'opacity=".26"/>'+mark+'</g></g>'+f'<text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="600" fill="#f6f4ff">{escape(name)}</text></svg>'
+    color = COLORS[list(GROUPS).index(CATEGORIES[name])]
+    # A neutral code symbol is reserved for packages without a bundled logo.
+    mark = ICONS.get(name, '<path d="M10 7L2 16l8 9M22 7l8 9-8 9M19 3l-6 26" stroke="currentColor" fill="none" stroke-width="3"/>')
+    delay = sum(map(ord,name)) % 47 / 10
+    size = min(18, 188 // len(name))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="180" height="58" viewBox="0 0 180 58">
+ <defs><filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+ <style>
+ @keyframes float {{50% {{transform:translateY(-2.4px)}}}}
+ @keyframes pulse {{0%,100% {{opacity:.18}} 50% {{opacity:.53}}}}
+ @media (prefers-reduced-motion:no-preference) {{
+ .icon {{animation:float 5s ease-in-out -{delay}s infinite}}
+ .glow {{animation:pulse 5s ease-in-out -{delay}s infinite}}
+ }}
+ </style>
+ <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="{color}" stroke-opacity=".32"/>
+ <g transform="translate(13 14)" color="{color}" fill="{color}">
+ <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/>{mark}</g></g>
+ <text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="{size}" font-weight="600" fill="#f6f4ff">{escape(name)}</text>
+</svg>
+"""
+
 
 def update(found):
-    readme=Path("README.md")
-    body=readme.read_text(encoding="utf8")
-    start,end="<!-- toolkit:auto -->","<!-- /toolkit:auto -->"
-    before,tail=body.split(start)
-    old,after=tail.split(end)
-    names=lambda s:set(re.findall(r'assets/toolkit/[^"]+" width="158" alt="([^"]+)"',s))
-    allowed=LANG|set(PACKAGES.values())|set(FILES.values())
-    extra=((names(old)|found)&allowed)-names(before)
-    lines=[]
-    for name in sorted(extra,key=str.lower):
-        slug=name.lower().replace("+","plus").replace("#","sharp")
-        file=Path("assets/toolkit/auto-"+re.sub("[^a-z0-9]+","-",slug)+".svg")
-        file.write_text(badge(name),encoding="utf8")
-        lines.append(f'  <img src="{file.as_posix()}" width="158" alt="{name}" />')
-    block="\n"
-    if lines:
-        block+='<p><strong>More tools from my projects</strong></p>\n<p>\n'+"\n".join(lines)+"\n</p>\n"
+    readme = Path("README.md")
+    body = readme.read_text(encoding="utf8")
+    start, end = "<!-- toolkit:auto -->", "<!-- /toolkit:auto -->"
+    before, tail = body.split(start)
+    old, after = tail.split(end)
+    rows = {group: [] for group in GROUPS}
+    extra = set()
+    existing = set()
+    for group, block in re.findall(r"<p><strong>(.*?)</strong></p>\s*<p>(.*?)</p>", old, re.S):
+        for src, name in re.findall(r'<img src="assets/toolkit/([\w.-]+)" width="158" alt="([^"]+)"', block):
+            if src.startswith("auto-"):
+                extra.add(name)
+            else:
+                rows[group].append((src, name))
+                existing.add(name)
+    if not existing or not extra <= CATEGORIES.keys():
+        raise ValueError("Check toolkit categories before regenerating")
+    additions = (found & CATEGORIES.keys()) - existing - extra
+    for name in sorted(extra | additions, key=str.lower):
+        slug = name.lower().replace("+","plus").replace("#","sharp")
+        file = Path("assets/toolkit/auto-"+re.sub("[^a-z0-9]+","-",slug)+".svg")
+        file.write_text(badge(name), encoding="utf8")
+        rows[CATEGORIES[name]].append((file.name,name))
+    sections = []
+    for group, items in rows.items():
+        if items:
+            lines = [f'  <img src="assets/toolkit/{src}" width="158" alt="{name}" />' for src,name in items]
+            sections.append(f"<p><strong>{group}</strong></p>\n<p>\n"+"\n".join(lines)+"\n</p>")
+    block = "\n"+"\n\n".join(sections)+"\n"
     readme.write_text(before+start+block+end+after,encoding="utf8")
-    print("New badges:", sorted(extra-names(old)))
+    print("New badges:", sorted(additions))
+
 
 if __name__=="__main__":
     update(collect("--private" in sys.argv))

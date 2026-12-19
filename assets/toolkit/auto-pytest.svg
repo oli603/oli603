@@ -4,10 +4,12 @@
  @keyframes float {50% {transform:translateY(-2.4px)}}
  @keyframes pulse {0%,100% {opacity:.18} 50% {opacity:.53}}
  @media (prefers-reduced-motion:no-preference) {
- .icon {animation:float 5s ease-in-out -4.56s infinite}
- .glow {animation:pulse 5s ease-in-out -4.56s infinite}
+ .icon {animation:float 5s ease-in-out -2.3s infinite}
+ .glow {animation:pulse 5s ease-in-out -2.3s infinite}
  }
  </style>
- <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#83e6ff" stroke-opacity=".32"/>
- <g transform="translate(13 14)" color="#83e6ff" fill="#83e6ff">
- <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><text x="16" y="22" text-anchor="middle" font-family="monospace" font-size="19" font-weight="bold">PY</text></g></g><text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">pytest</text></svg>
+ <rect x="1" y="1" width="178" height="56" rx="12" fill="#1c172d" stroke="#c5a9ff" stroke-opacity=".32"/>
+ <g transform="translate(13 14)" color="#c5a9ff" fill="#c5a9ff">
+ <g class="icon"><circle class="glow" cx="16" cy="16" r="13" filter="url(#blur)" opacity=".26"/><svg width="32" height="32" viewBox="0 0 24 24"><path fill="currentColor" d="M2.615 0v.887h3.84V0zm5.022 0v.887h3.842V0zm4.957 0v.887h3.841V0zm4.935 0v.887h3.842V0zM2.447 1.895a.935.935 0 0 0-.935.935c0 .517.418.938.935.938h19.106c.517 0 .935-.42.935-.938a.935.935 0 0 0-.935-.936zm.168 2.847V24h3.84V4.742zm5.022 0v15.801h3.842v-15.8zm4.957 0v10.549h3.85V4.742zm4.935 0v6.494h3.842V4.742z"/></svg></g></g>
+ <text x="57" y="35" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" fill="#f6f4ff">pytest</text>
+</svg>
