@@ -64,5 +64,8 @@
   <img src="assets/toolkit/docker.svg" width="158" alt="Docker" />
 </p>
 
+<!-- toolkit:auto -->
+<!-- /toolkit:auto -->
+
 <hr/>
 <p align="center"><sub>✳　 OLANA MENGISTU　 /　 <a href="https://github.com/oli603">@oli603</a>　 /　 ETHIOPIA</sub></p>
