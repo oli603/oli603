@@ -22,12 +22,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 signal.py
-      - name: Save only the updated chart
+      - name: Publish the updated chart and refresh its README link
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add assets/signal.svg
           if ! git diff --cached --quiet; then
             git commit -m "Refresh weekly contributions"
+            chart_commit=$(git rev-parse HEAD)
+            sed -i -E "s|https://raw.githubusercontent.com/oli603/oli603/[0-9a-f]{40}/assets/signal.svg|https://raw.githubusercontent.com/oli603/oli603/${chart_commit}/assets/signal.svg|" README.md
+            grep -Fq "/${chart_commit}/assets/signal.svg" README.md
+            git add README.md
+            git commit -m "Link the latest chart version in the profile"
             git push
           fi
