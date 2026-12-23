@@ -23,6 +23,7 @@
   <img src="assets/toolkit/flutter.svg" width="158" alt="Flutter" />
   <img src="assets/toolkit/firebase.svg" width="158" alt="Firebase" />
   <img src="assets/toolkit/firestore.svg" width="158" alt="Firestore" />
+  <img src="assets/toolkit/auto-dio.svg" width="158" alt="Dio" />
   <img src="assets/toolkit/auto-expo.svg" width="158" alt="Expo" />
   <img src="assets/toolkit/auto-react-native.svg" width="158" alt="React Native" />
   <img src="assets/toolkit/auto-riverpod.svg" width="158" alt="Riverpod" />
@@ -43,6 +44,7 @@
   <img src="assets/toolkit/tailwind-css.svg" width="158" alt="Tailwind CSS" />
   <img src="assets/toolkit/vite.svg" width="158" alt="Vite" />
   <img src="assets/toolkit/auto-gsap.svg" width="158" alt="GSAP" />
+  <img src="assets/toolkit/auto-postcss.svg" width="158" alt="PostCSS" />
 </p>
 
 <p><strong>Backend</strong></p>
@@ -64,6 +66,7 @@
   <img src="assets/toolkit/auto-mysql.svg" width="158" alt="MySQL" />
   <img src="assets/toolkit/auto-pytest.svg" width="158" alt="pytest" />
   <img src="assets/toolkit/auto-redis.svg" width="158" alt="Redis" />
+  <img src="assets/toolkit/auto-supabase.svg" width="158" alt="Supabase" />
 </p>
 
 <p><strong>Development</strong></p>
