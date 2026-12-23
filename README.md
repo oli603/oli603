@@ -12,7 +12,7 @@
 
 <h2 id="weekly-signal">Weekly signal</h2>
 
-<img src="https://raw.githubusercontent.com/oli603/oli603/510fcd908832da438bbecd790ffa12c8774e4f0c/assets/signal.svg" width="100%" alt="Animated 3D chart of daily GitHub contributions over the last seven days. The highest active day is highlighted in lime." />
+<img src="https://raw.githubusercontent.com/oli603/oli603/754cb2fe48221097cbe8c2689eaf31e405decb3a/assets/signal.svg" width="100%" alt="Animated 3D chart of daily GitHub contributions over the last seven days. The highest active day is highlighted in lime." />
 
 <h2 id="toolkit">Toolkit</h2>
 
