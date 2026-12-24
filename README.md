@@ -1,4 +1,4 @@
-<img src="assets/header.svg" width="100%" alt="Olana Mengistu — Full-stack and mobile developer in Ethiopia" />
+<img src="assets/coding-pc-v3.svg" width="100%" alt="Olana Mengistu — Full-stack and mobile developer in Ethiopia" />
 
 <p align="center"><strong>I build mobile apps and web platforms, with a focus on AI and offline access.</strong><br/>I’m Olana, a computer science and engineering student at ASTU in Ethiopia.</p>
 
